@@ -69,30 +69,35 @@ export async function getPlanStore(): Promise<PlanStore | null> {
     return (g.__sfgeoPlanStore ??= memoryPlanStore(true));
   }
   try {
-    const { getStore } = await import("@netlify/blobs");
-    const store = getStore({ name: "enquiry-plans", consistency: "strong" });
-    return {
-      async set(key, value) {
-        await store.set(key, value);
-      },
-      async get(key) {
-        return store.get(key, { type: "arrayBuffer" });
-      },
-      async delete(key) {
-        await store.delete(key);
-      },
-      async list(prefix, options) {
-        const { blobs, directories } = await store.list({
-          ...(prefix ? { prefix } : {}),
-          directories: options?.directories ?? false,
-        });
-        return { keys: blobs.map((b) => b.key), directories };
-      },
-    };
+    return await blobStore("enquiry-plans");
   } catch (err) {
     console.error(`Plan store unavailable: ${err instanceof Error ? `${err.name}: ${err.message}` : "unknown error"}`);
     return null;
   }
+}
+
+/** A Netlify Blobs store behind the PlanStore interface. Throws when Blobs is not available here. */
+export async function blobStore(name: string): Promise<PlanStore> {
+  const { getStore } = await import("@netlify/blobs");
+  const store = getStore({ name, consistency: "strong" });
+  return {
+    async set(key, value) {
+      await store.set(key, value);
+    },
+    async get(key) {
+      return store.get(key, { type: "arrayBuffer" });
+    },
+    async delete(key) {
+      await store.delete(key);
+    },
+    async list(prefix, options) {
+      const { blobs, directories } = await store.list({
+        ...(prefix ? { prefix } : {}),
+        directories: options?.directories ?? false,
+      });
+      return { keys: blobs.map((b) => b.key), directories };
+    },
+  };
 }
 
 export async function readMeta(store: PlanStore, uploadId: string): Promise<UploadMeta | null> {

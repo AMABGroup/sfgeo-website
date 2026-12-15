@@ -4,6 +4,7 @@ import { Resend } from "resend";
 import { PROJECT_TYPES, START_DATES } from "@/data/projectTypes";
 import { clientIp, rateLimited } from "@/lib/rateLimit";
 import { ACK_FROM, ACK_REPLY_TO, ACK_SUBJECT, acknowledgementText, type AckPlans } from "@/lib/enquiryAck";
+import { getEnquiryLogStore, newEntry, writeEntry } from "@/lib/enquiryLog";
 import { getPlanStore } from "@/lib/planStore";
 import {
   collectPlans,
@@ -29,6 +30,9 @@ const SOURCE_MAX = 300;
 const CLEANUP_MS = 1_500;
 const PURGE_MS = 1_500;
 const ACK_MS = 2_500;
+// The enquiry log is the safety net for a lead that is never logged or answered,
+// so it gets longer than the housekeeping above.
+const LOG_MS = 3_000;
 // Deploy previews and branch deploys share the live Resend key, so they build
 // the emails and hand them back in the reply instead of sending them. A test on
 // a preview can then run the whole route without reaching anyone. Production,
@@ -184,6 +188,7 @@ export async function POST(request: Request) {
     const purge = store ? withTimeout(purgeStaleUploads(store, planRequest?.uploadId ?? null), PURGE_MS) : null;
     const plans: PlanResult | null = planRequest ? await collectPlans(store, planRequest) : null;
 
+    const submittedAt = new Date().toISOString();
     const send = async (attach: boolean) => {
       const planCheck = plans !== null && !plansComplete(plans);
       const planText = planEmailBlock(plans, unsent);
@@ -210,7 +215,7 @@ ${planText ? `\n${planText}\n` : ""}
 ${sourceBlock(placement, leadSource(body.source))}
 
 ---
-Submitted at: ${new Date().toISOString()}
+Submitted at: ${submittedAt}
       `,
           ...(attach && plans?.attachments.length ? { attachments: plans.attachments } : {}),
         });
@@ -227,8 +232,36 @@ Submitted at: ${new Date().toISOString()}
       ({ error } = await send(false));
     }
 
+    // Every enquiry that got this far goes in the site's enquiry log, whether or not
+    // its email went, so the morning check can flag one that never reached the
+    // ledger. A dry run on Netlify never writes: previews share the live store. It
+    // shows the entry in its reply instead. A run on this machine with
+    // PLAN_STORE_MEMORY=1 writes to the process-local store.
+    const logEntry = newEntry({
+      submittedAt,
+      name: oneLine(name),
+      email: oneLine(email),
+      phone: oneLine(phone),
+      siteAddress: oneLine(siteAddress),
+      projectType,
+      placement,
+      check: check || (plans !== null && !plansComplete(plans)),
+      emailed: !error,
+    });
+    const logStore = DRY_RUN && process.env.PLAN_STORE_MEMORY !== "1" ? null : await getEnquiryLogStore();
+    if (DRY_RUN) dryRun.push({ enquiryLog: logEntry, written: logStore !== null });
+    const logged = logStore
+      ? withTimeout(
+          writeEntry(logStore, logEntry).catch((err) =>
+            console.error(`Enquiry log write failed [placement: ${placement}]: ${err instanceof Error ? err.name : "unknown error"}`)
+          ),
+          LOG_MS
+        )
+      : null;
+
     if (error) {
       console.error(`Resend error [placement: ${placement}]:`, error);
+      await logged;
       return NextResponse.json({ error: "Failed to send email" }, { status: 500 });
     }
 
@@ -259,6 +292,7 @@ Submitted at: ${new Date().toISOString()}
     await Promise.all([
       ack,
       purge,
+      logged,
       store && plans?.uploadId && plansComplete(plans) ? withTimeout(removeUpload(store, plans.uploadId), CLEANUP_MS) : null,
     ]);
     if (plans && !plansComplete(plans)) console.warn(`Contact sent as [CHECK]: plans not attached [placement: ${placement}]`);
