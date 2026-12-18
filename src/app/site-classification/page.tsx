@@ -2,7 +2,8 @@ import { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import QuoteCta from "@/components/forms/QuoteCta";
-import VideoEmbed from "./VideoEmbed";
+import FilmPlayer from "@/components/ui/FilmPlayer";
+import { FILM_LENGTH, FILM_TITLE } from "@/lib/film";
 import GoogleReviews from "@/components/ui/GoogleReviews";
 import Reveal from "@/components/ui/Reveal";
 import PhotoFrame from "@/components/ui/PhotoFrame";
@@ -195,19 +196,14 @@ export default function SiteClassificationPage() {
 
       <SectionNav items={NAV} />
 
-      {/* 01 — What it does, with the fieldwork film */}
+      {/* 01 — What it does, with the "Who is SFGEO?" film */}
       <section id="what" className="py-20 lg:py-24 px-6 lg:px-12 max-w-7xl mx-auto border-t border-gray-100 scroll-mt-[136px]">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,30rem)_1fr] gap-10 lg:gap-16 xl:gap-24 items-center">
           <Reveal variant="group">
-            <figure>
-              <div data-fx="scale" className="w-full aspect-video rounded-2xl overflow-hidden shadow-[0_26px_60px_-26px_rgba(5,10,7,0.4)]">
-                <VideoEmbed
-                  id="F4pXJ63gAUM"
-                  title="Site Classification to AS 2870: SFGEO geotechnical investigation in Cherrybrook, NSW"
-                />
-              </div>
-              <figcaption data-fx="rise" style={d(240)} className="mt-3 text-[11px] uppercase tracking-[0.25em] text-gray-500 font-semibold text-center">
-                SFGEO Fieldwork &middot; The Work Behind Every Report
+            <figure className="mx-auto max-w-[30rem] lg:mx-0">
+              <FilmPlayer poster="/sfgeo-who-is-sfgeo-film-poster-crew-at-the-rig.jpg" />
+              <figcaption data-fx="rise" style={d(240)} className="mt-5 text-[11px] uppercase tracking-[0.25em] text-gray-500 font-semibold text-center max-w-[30rem]">
+                {FILM_TITLE}{` · ${FILM_LENGTH}`}
               </figcaption>
             </figure>
           </Reveal>

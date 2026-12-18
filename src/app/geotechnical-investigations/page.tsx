@@ -9,6 +9,8 @@ import SectionNav from "@/components/ui/SectionNav";
 import CloseBand from "@/components/ui/CloseBand";
 import { pageMeta } from "@/lib/seo";
 import QuietFaq from "@/components/sections/QuietFaq";
+import FilmPlayer from "@/components/ui/FilmPlayer";
+import { FILM_LENGTH, FILM_TITLE } from "@/lib/film";
 import RatingFact from "@/components/ui/RatingFact";
 import { linkPhrase, type PhraseLink } from "@/components/ui/linkPhrase";
 
@@ -270,22 +272,32 @@ export default function GeotechnicalInvestigationsPage() {
 
       {/* 04 — Found late costs most */}
       <section id="why-early" className="py-20 lg:py-24 px-6 lg:px-12 max-w-7xl mx-auto border-t border-gray-100 scroll-mt-[136px]">
-        <Reveal variant="group" className="max-w-3xl">
-          <p data-fx="rise" className="text-sm uppercase tracking-[0.2em] text-forest-green mb-4 font-semibold">04 &middot; Why Early</p>
-          <h2 data-fx="rise" style={d(80)} className="text-3xl sm:text-4xl font-montserrat font-light tracking-tight text-slate-950 mb-5">
-            Ground Found Late <span className="font-semibold h-bold">Costs The Most.</span>
-          </h2>
-          <div data-fx="line" style={d(200)} className="h-px bg-forest-green w-12 mb-7" />
-          <p data-fx="rise" style={d(160)} className="text-gray-600 font-light leading-relaxed mb-6">
-            Unexpected rock, fill, or reactive clay discovered after contracts are signed becomes a variation, priced by whoever has the upper hand at that moment. An investigation done properly, and done early, converts those unknowns into design parameters while every option is still open and competitively priced.
-          </p>
-          <p data-fx="rise" style={d(220)} className="text-gray-600 font-light leading-relaxed mb-6">
-            Turnaround is scoped at first contact, and urgent DA, CC and settlement timelines can be accommodated. Call the Principal directly to arrange priority scheduling. And where standard rigs stop at the kerb, our 4WD rig and motorised hand augers keep going. See <Link href="/tight-access-drilling" className="text-forest-green underline underline-offset-4 decoration-forest-green/40 hover:decoration-forest-green font-medium">tight-access drilling</Link>.
-          </p>
-          <p data-fx="rise" style={d(280)} className="text-gray-600 font-light leading-relaxed">
-            Investigations are quoted fixed-fee against the number and depth of boreholes, access and the laboratory programme. Most fall under our Complex Projects tier (basements, multi-storey, retaining walls, sloping or restricted-access blocks), and the fee is confirmed in writing within one business day. What moves the figure is set out in the <Link href="/geotechnical-report-cost-sydney" className="text-forest-green underline underline-offset-4 decoration-forest-green/40 hover:decoration-forest-green font-medium">geotechnical report cost guide</Link>. When the excavation is open we inspect the footings and piers before the pour and put the record in writing. See <Link href="/construction-phase-support" className="text-forest-green underline underline-offset-4 decoration-forest-green/40 hover:decoration-forest-green font-medium">construction phase support</Link>.
-          </p>
-        </Reveal>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <Reveal variant="group" className="lg:col-span-7 max-w-3xl">
+            <p data-fx="rise" className="text-sm uppercase tracking-[0.2em] text-forest-green mb-4 font-semibold">04 &middot; Why Early</p>
+            <h2 data-fx="rise" style={d(80)} className="text-3xl sm:text-4xl font-montserrat font-light tracking-tight text-slate-950 mb-5">
+              Ground Found Late <span className="font-semibold h-bold">Costs The Most.</span>
+            </h2>
+            <div data-fx="line" style={d(200)} className="h-px bg-forest-green w-12 mb-7" />
+            <p data-fx="rise" style={d(160)} className="text-gray-600 font-light leading-relaxed mb-6">
+              Unexpected rock, fill, or reactive clay discovered after contracts are signed becomes a variation, priced by whoever has the upper hand at that moment. An investigation done properly, and done early, converts those unknowns into design parameters while every option is still open and competitively priced.
+            </p>
+            <p data-fx="rise" style={d(220)} className="text-gray-600 font-light leading-relaxed mb-6">
+              Turnaround is scoped at first contact, and urgent DA, CC and settlement timelines can be accommodated. Call the Principal directly to arrange priority scheduling. And where standard rigs stop at the kerb, our 4WD rig and motorised hand augers keep going. See <Link href="/tight-access-drilling" className="text-forest-green underline underline-offset-4 decoration-forest-green/40 hover:decoration-forest-green font-medium">tight-access drilling</Link>.
+            </p>
+            <p data-fx="rise" style={d(280)} className="text-gray-600 font-light leading-relaxed">
+              Investigations are quoted fixed-fee against the number and depth of boreholes, access and the laboratory programme. Most fall under our Complex Projects tier (basements, multi-storey, retaining walls, sloping or restricted-access blocks), and the fee is confirmed in writing within one business day. What moves the figure is set out in the <Link href="/geotechnical-report-cost-sydney" className="text-forest-green underline underline-offset-4 decoration-forest-green/40 hover:decoration-forest-green font-medium">geotechnical report cost guide</Link>. When the excavation is open we inspect the footings and piers before the pour and put the record in writing. See <Link href="/construction-phase-support" className="text-forest-green underline underline-offset-4 decoration-forest-green/40 hover:decoration-forest-green font-medium">construction phase support</Link>.
+            </p>
+          </Reveal>
+          <Reveal variant="group" className="lg:col-span-5 lg:justify-self-end w-full max-w-[30rem] mx-auto lg:mx-0">
+            <figure>
+              <FilmPlayer poster="/sfgeo-who-is-sfgeo-film-poster-logging-the-sample-tray.jpg" />
+              <figcaption data-fx="rise" style={d(240)} className="mt-5 text-[11px] uppercase tracking-[0.25em] text-gray-500 font-semibold text-center">
+                {FILM_TITLE}{` · ${FILM_LENGTH}`}
+              </figcaption>
+            </figure>
+          </Reveal>
+        </div>
       </section>
 
       {/* Reviews */}
