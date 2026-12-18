@@ -6,6 +6,7 @@ import Reveal from "@/components/ui/Reveal";
 import FollowFieldwork from "@/components/ui/FollowFieldwork";
 import PhotoFrame from "@/components/ui/PhotoFrame";
 import CloseBand from "@/components/ui/CloseBand";
+import FilmBand from "@/components/sections/FilmBand";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta(
@@ -206,6 +207,9 @@ export default function About() {
           </div>
         </Reveal>
       </section>
+
+      {/* The film: Who is SFGEO? */}
+      <FilmBand poster="/sfgeo-who-is-sfgeo-film-poster-two-crew-at-the-auger.jpg" className="border-t border-gray-100" />
 
       {/* Infrastructure pedigree */}
       <section id="projects" className="py-24 lg:py-28 px-6 lg:px-12 max-w-7xl mx-auto border-t border-gray-100">
