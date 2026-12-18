@@ -110,10 +110,23 @@ export async function readEntries(store: PlanStore, now = Date.now()): Promise<E
 
 const digest = (s: string) => createHash("sha256").update(s).digest();
 
-/** True only for "Bearer <ENQUIRY_LOG_TOKEN>" with a token of at least MIN_TOKEN characters set here. */
+// SHA-256 of the office Mac's token (SFGEO_ENQUIRY_LOG_TOKEN in ~/.hermes/.env). The
+// token itself is kept only on that Mac; the site holds its fingerprint, which can
+// check a token but cannot be turned back into one (the token is 48 random URL-safe
+// characters), so it can sit in this public repository. A new token means a new
+// fingerprint here: sha256 of the token, as hex.
+const TOKEN_SHA256 = "5273e1f168fb361f9fde362abe4f7a3341ab71f1a33cd6e93fb94709b0d042b2";
+
+/**
+ * True only for "Bearer <token>" where the token is at least MIN_TOKEN characters and
+ * matches ENQUIRY_LOG_TOKEN when that is set in Netlify, or else TOKEN_SHA256.
+ */
 export function tokenAccepted(authorization: string | null): boolean {
-  const expected = process.env.ENQUIRY_LOG_TOKEN ?? "";
-  if (expected.length < MIN_TOKEN || !authorization?.startsWith("Bearer ")) return false;
+  if (!authorization?.startsWith("Bearer ")) return false;
+  const sent = authorization.slice(7).trim();
+  if (sent.length < MIN_TOKEN) return false;
+  const override = process.env.ENQUIRY_LOG_TOKEN ?? "";
+  const expected = override.length >= MIN_TOKEN ? digest(override) : Buffer.from(TOKEN_SHA256, "hex");
   // Equal-length digests, so the comparison takes the same time whatever was sent.
-  return timingSafeEqual(digest(authorization.slice(7).trim()), digest(expected));
+  return timingSafeEqual(digest(sent), expected);
 }

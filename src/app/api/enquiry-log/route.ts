@@ -3,8 +3,8 @@ import { getEnquiryLogStore, LOG_DAYS, readEntries, tokenAccepted } from "@/lib/
 import { clientIp, rateLimited } from "@/lib/rateLimit";
 
 // Read by enquiry_watch.py on the office Mac once each weekday morning (see
-// src/lib/enquiryLog.ts). Answers only "Authorization: Bearer <ENQUIRY_LOG_TOKEN>".
-// Anything else, including a site with no token set, gets the same 404 as a page
+// src/lib/enquiryLog.ts). Answers only "Authorization: Bearer <token>", the token
+// whose fingerprint tokenAccepted holds. Anything else gets the same 404 as a page
 // that does not exist, so the route does not advertise itself.
 
 export const dynamic = "force-dynamic";
