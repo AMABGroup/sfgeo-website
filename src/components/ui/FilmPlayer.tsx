@@ -11,6 +11,12 @@ const STALL_MS = 6000;
 /** The frame is at most 480 px wide, so the poster never needs more. */
 const SIZES = "(max-width: 1024px) min(calc(100vw - 48px), 480px), 480px";
 
+/** Below the sm breakpoint (640 px) the disc is centred near the bottom of the frame with the label centred under it as one unit, clear of the floating call and text buttons at the bottom corners of a phone. From sm up it is the row at bottom left. */
+const CONTROL_ROW = "absolute bottom-5 left-5 right-5 flex items-center gap-4 max-sm:bottom-6 max-sm:flex-col max-sm:gap-2";
+const CONTROL_LABEL = "text-[11px] font-semibold uppercase tracking-[0.25em] text-white max-sm:pl-[0.25em]";
+const DISC_BASE = "flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white";
+const DISC_SHADOW = "shadow-[0_10px_24px_-8px_rgba(0,0,0,0.55)]";
+
 type Phase = "idle" | "loading" | "stalled" | "playing";
 
 /**
@@ -121,13 +127,13 @@ export default function FilmPlayer({
           aria-label={`Play With Sound: ${title}`}
           className="group absolute inset-0 z-10 block h-full w-full cursor-pointer text-left focus-visible:outline-none"
         >
-          <span className="absolute bottom-5 left-5 right-5 flex items-center gap-4">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white text-forest-green shadow-[0_10px_24px_-8px_rgba(0,0,0,0.55)] transition-transform duration-500 motion-safe:group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-white group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-[#050A07]">
+          <span className={CONTROL_ROW}>
+            <span className={`${DISC_BASE} text-forest-green ${DISC_SHADOW} transition-transform duration-500 motion-safe:group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-white group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-[#050A07]`}>
               <svg className="h-5 w-5 translate-x-px" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M8 5v14l11-7z" />
               </svg>
             </span>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-white">Play With Sound</span>
+            <span className={CONTROL_LABEL}>Play With Sound</span>
           </span>
         </button>
       )}
@@ -136,8 +142,12 @@ export default function FilmPlayer({
         {phase === "loading" ? "Loading the film" : ""}
       </span>
       {phase === "loading" && (
-        <span aria-hidden="true" className="absolute bottom-5 left-5 z-10 flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-[0_10px_24px_-8px_rgba(0,0,0,0.55)]">
-          <span className="h-6 w-6 rounded-full border-2 border-forest-green/25 border-t-forest-green motion-safe:animate-spin" />
+        <span aria-hidden="true" className={`${CONTROL_ROW} pointer-events-none z-10`}>
+          <span className={`${DISC_BASE} ${DISC_SHADOW}`}>
+            <span className="h-6 w-6 rounded-full border-2 border-forest-green/25 border-t-forest-green motion-safe:animate-spin" />
+          </span>
+          {/* Keeps the spinner exactly where the disc sits, whatever the row looks like. */}
+          <span className={`invisible ${CONTROL_LABEL}`}>Play With Sound</span>
         </span>
       )}
     </PhotoFrame>
