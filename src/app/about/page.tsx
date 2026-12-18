@@ -209,7 +209,7 @@ export default function About() {
       </section>
 
       {/* The film: Who is SFGEO? */}
-      <FilmBand poster="/sfgeo-who-is-sfgeo-film-poster-two-crew-at-the-auger.jpg" className="border-t border-gray-100" />
+      <FilmBand poster="/sfgeo-who-is-sfgeo-full-poster-two-crew-at-the-auger.jpg" className="border-t border-gray-100" />
 
       {/* Infrastructure pedigree */}
       <section id="projects" className="py-24 lg:py-28 px-6 lg:px-12 max-w-7xl mx-auto border-t border-gray-100">
