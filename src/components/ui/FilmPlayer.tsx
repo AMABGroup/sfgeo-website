@@ -115,7 +115,7 @@ export default function FilmPlayer({
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+    const io = new IntersectionObserver((entries) => setOnScreen(entries[entries.length - 1].isIntersecting));
     io.observe(v);
     return () => io.disconnect();
   }, []);
