@@ -8,6 +8,7 @@ export default function ContactBubble() {
     <a
       href="sms:+61423483555"
       data-cta="text bubble"
+      data-floating-bubble
       className="fixed bottom-6 right-6 z-50 bg-forest-green text-white p-4 rounded-full shadow-lg hover:bg-forest-green/90 hover:scale-105 hover:shadow-xl transition duration-300 flex items-center justify-center group lg:hidden"
       aria-label="Text SFGEO on 0423 483 555"
     >
