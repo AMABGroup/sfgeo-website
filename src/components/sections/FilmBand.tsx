@@ -15,15 +15,14 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
  *   "Where We Cut Our Teeth" below. The film sits in the left column and the
  *   text starts on the line those two sections share. The frame is 360 x 640 px.
  * - Phone: label, heading, quotation, then the film, 9:16 and no taller than
- *   72% of the screen so the whole film fits, centred. The extra bottom padding
- *   keeps the player's own control bar clear of the floating call and text
- *   buttons when the band is scrolled to the bottom of the screen.
+ *   72% of the screen so the whole film fits, centred (a plain 22.5 rem cap comes
+ *   first for browsers without svh).
  * - A captions track for the whole film is offered in the player's controls and
  *   is not shown by default.
  */
 export default function FilmBand({ poster, className = "" }: { poster: string; className?: string }) {
   return (
-    <section className={`py-14 lg:py-16 max-lg:pb-24 px-6 lg:px-12 max-w-7xl mx-auto grid grid-cols-1 gap-10 items-center lg:grid-cols-2 lg:gap-x-6 ${className}`}>
+    <section className={`py-14 lg:py-16 px-6 lg:px-12 max-w-7xl mx-auto grid grid-cols-1 gap-10 items-center lg:grid-cols-2 lg:gap-x-6 ${className}`}>
       <Reveal variant="group" className="lg:col-start-2 lg:row-start-1">
         <p data-fx="rise" className="text-sm uppercase tracking-[0.2em] font-semibold text-forest-green mb-4">
           The Film &middot; {FILM_FULL_LABEL}
@@ -47,7 +46,7 @@ export default function FilmBand({ poster, className = "" }: { poster: string; c
         shape="vertical"
         length={FILM_FULL_LENGTH}
         captions={{ src: "/sfgeo-who-is-sfgeo-full-v1.en.vtt", label: "English" }}
-        wrapperClassName="w-full mx-auto lg:mx-0 max-lg:max-w-[min(22.5rem,calc(72svh*9/16))] lg:max-w-[22.5rem] lg:col-start-1 lg:row-start-1"
+        wrapperClassName="w-full mx-auto lg:mx-0 max-lg:max-w-[22.5rem] max-lg:max-w-[min(22.5rem,calc(72svh*9/16))] lg:max-w-[22.5rem] lg:col-start-1 lg:row-start-1"
         delay={120}
       />
     </section>

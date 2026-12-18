@@ -24,8 +24,16 @@ const DISC_SHADOW = "shadow-[0_10px_24px_-8px_rgba(0,0,0,0.55)]";
 
 type Phase = "idle" | "loading" | "stalled" | "playing";
 
+/** The players that are showing the browser's own controls on screen right now. While there is one, the root element carries data-film-playing. */
+const showingControls = new Set<symbol>();
+function syncRoot() {
+  const root = document.documentElement;
+  if (showingControls.size) root.setAttribute("data-film-playing", "");
+  else root.removeAttribute("data-film-playing");
+}
+
 /** The play disc and label, the whole frame tappable. Shared by the player and by anything that stands in for it before a tap. */
-function PlayControl({ onClick, ariaLabel, buttonRef }: { onClick: () => void; ariaLabel: string; buttonRef?: Ref<HTMLButtonElement> }) {
+function PlayControl({ onClick, ariaLabel, buttonRef, labelClassName = "" }: { onClick: () => void; ariaLabel: string; buttonRef?: Ref<HTMLButtonElement>; labelClassName?: string }) {
   return (
     <button
       ref={buttonRef}
@@ -40,7 +48,7 @@ function PlayControl({ onClick, ariaLabel, buttonRef }: { onClick: () => void; a
             <path d="M8 5v14l11-7z" />
           </svg>
         </span>
-        <span className={CONTROL_LABEL}>Play With Sound</span>
+        <span className={labelClassName ? `${CONTROL_LABEL} ${labelClassName}` : CONTROL_LABEL}>Play With Sound</span>
       </span>
     </button>
   );
@@ -89,6 +97,7 @@ export default function FilmPlayer({
   const buttonRef = useRef<HTMLButtonElement>(null);
   const played = useRef(false);
   const [phase, setPhase] = useState<Phase>("idle");
+  const [onScreen, setOnScreen] = useState(false);
 
   // Keyboard focus follows the visible control. The video is hidden from assistive technology until the
   // film starts, so it takes focus once it is no longer hidden. When the film ends or fails the player is
@@ -101,6 +110,29 @@ export default function FilmPlayer({
       if (!a || a === document.body || a === videoRef.current) buttonRef.current?.focus({ preventScroll: true });
     }
   }, [phase]);
+
+  // Is any of the frame on screen? The video fills the frame, so it stands in for it.
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+
+  // While this player shows the browser's controls (playing or stalled, paused or not) and is on screen, the floating
+  // buttons step aside. Leaving the screen, ending, failing back to the still or unmounting all hand them back.
+  const controlsShowing = phase === "playing" || phase === "stalled";
+  useEffect(() => {
+    if (!controlsShowing || !onScreen) return;
+    const id = Symbol("film");
+    showingControls.add(id);
+    syncRoot();
+    return () => {
+      showingControls.delete(id);
+      syncRoot();
+    };
+  }, [controlsShowing, onScreen]);
 
   // A stalled download must not leave a spinner with no way out.
   useEffect(() => {
@@ -135,6 +167,8 @@ export default function FilmPlayer({
   const idle = phase === "idle";
   const showVideo = phase === "playing" || phase === "stalled";
   const title = `${FILM_TITLE} (${length.toLowerCase()})`;
+  // A phone held sideways makes the vertical frame about 140 px wide: the words would break, so only the disc stays.
+  const labelCls = shape === "vertical" ? "[@media(max-height:500px)]:hidden" : "";
 
   return (
     <PhotoFrame src={poster} alt="" aspect={shape === "vertical" ? "aspect-[9/16]" : "aspect-square"} sizes={SIZES[shape]} scrim="strong" wrapperClassName={wrapperClassName} delay={delay}>
@@ -162,7 +196,7 @@ export default function FilmPlayer({
         aria-hidden="true"
         className="pointer-events-none absolute inset-2 rounded-xl opacity-0 ring-2 ring-white shadow-[0_0_0_4px_rgba(5,10,7,0.55)] peer-focus-visible:opacity-100"
       />
-      {idle && <PlayControl buttonRef={buttonRef} onClick={start} ariaLabel={`Play With Sound: ${title}`} />}
+      {idle && <PlayControl buttonRef={buttonRef} onClick={start} ariaLabel={`Play With Sound: ${title}`} labelClassName={labelCls} />}
       {/* Always in the page so a screen reader is already listening when the text appears. */}
       <span role="status" className="sr-only">
         {phase === "loading" ? "Loading the film" : ""}
@@ -173,7 +207,7 @@ export default function FilmPlayer({
             <span className="h-6 w-6 rounded-full border-2 border-forest-green/25 border-t-forest-green motion-safe:animate-spin" />
           </span>
           {/* Keeps the spinner exactly where the disc sits, whatever the row looks like. */}
-          <span className={`invisible ${CONTROL_LABEL}`}>Play With Sound</span>
+          <span className={`invisible ${CONTROL_LABEL}${labelCls ? ` ${labelCls}` : ""}`}>Play With Sound</span>
         </span>
       )}
     </PhotoFrame>
