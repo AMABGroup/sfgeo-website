@@ -2,8 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import QuoteCta from "@/components/forms/QuoteCta";
-import FilmPlayer from "@/components/ui/FilmPlayer";
-import { FILM_LENGTH, FILM_TITLE } from "@/lib/film";
+import ShortFilm from "@/components/sections/ShortFilm";
 import GoogleReviews from "@/components/ui/GoogleReviews";
 import Reveal from "@/components/ui/Reveal";
 import PhotoFrame from "@/components/ui/PhotoFrame";
@@ -198,15 +197,8 @@ export default function SiteClassificationPage() {
 
       {/* 01 — What it does, with the "Who is SFGEO?" film */}
       <section id="what" className="py-20 lg:py-24 px-6 lg:px-12 max-w-7xl mx-auto border-t border-gray-100 scroll-mt-[136px]">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,30rem)_1fr] gap-10 lg:gap-16 xl:gap-24 items-center">
-          <Reveal variant="group">
-            <figure className="mx-auto max-w-[30rem] lg:mx-0">
-              <FilmPlayer poster="/sfgeo-who-is-sfgeo-film-poster-crew-at-the-rig.jpg" />
-              <figcaption data-fx="rise" style={d(240)} className="mt-5 text-[11px] uppercase tracking-[0.25em] text-gray-500 font-semibold text-center max-w-[30rem]">
-                {FILM_TITLE}{` · ${FILM_LENGTH}`}
-              </figcaption>
-            </figure>
-          </Reveal>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <ShortFilm poster="/sfgeo-who-is-sfgeo-notext-poster-crew-member-at-the-auger.jpg" />
           <Reveal variant="group">
             <p data-fx="rise" className="text-sm uppercase tracking-[0.2em] text-forest-green mb-4 font-semibold">01 &middot; What It Does</p>
             <h2 data-fx="rise" style={d(80)} className="text-3xl sm:text-4xl font-montserrat font-light tracking-tight text-slate-950 mb-5">

@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type Ref } from "react";
-import { FILM_LENGTH, FILM_TITLE } from "@/lib/film";
+import { FILM_TITLE } from "@/lib/film";
 import PhotoFrame from "./PhotoFrame";
 
-/** The square cut, 28.6 s, played from this site's own files. Give a re-cut a new version in the name: the host caches mp4 files for a week. */
-const FILM_SRC = "/sfgeo-who-is-sfgeo-film-v1.mp4";
 /** If the first frame has not played by now, hand over to the player's own controls so the visitor is never stuck on a spinner. */
 const STALL_MS = 6000;
 /** The frame is at most 480 px wide (360 px for the vertical frame), so the poster never needs more. */
@@ -74,11 +72,11 @@ function PlayControl({ onClick, ariaLabel, buttonRef, labelClassName = "" }: { o
 export default function FilmPlayer({
   /** The still shown before the tap: each page uses its own, from /public. */
   poster,
-  /** The film file. Defaults to the square captioned cut. */
-  src = FILM_SRC,
+  /** The film file, from this site's own /public. Give a re-cut a new version in the name: the host caches mp4 files for a week. */
+  src,
   shape = "square",
   /** The length as the page words it, for the accessible name. */
-  length = FILM_LENGTH,
+  length,
   /** A WebVTT captions file, shown only if the visitor turns it on. */
   captions,
   /** The wrapper's width classes. Replaces the default rather than stacking on it. */
@@ -86,9 +84,9 @@ export default function FilmPlayer({
   delay = 0,
 }: {
   poster: string;
-  src?: string;
+  src: string;
   shape?: "square" | "vertical";
-  length?: string;
+  length: string;
   captions?: { src: string; label: string };
   wrapperClassName?: string;
   delay?: number;
