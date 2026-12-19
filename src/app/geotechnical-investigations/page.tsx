@@ -9,8 +9,7 @@ import SectionNav from "@/components/ui/SectionNav";
 import CloseBand from "@/components/ui/CloseBand";
 import { pageMeta } from "@/lib/seo";
 import QuietFaq from "@/components/sections/QuietFaq";
-import FilmPlayer from "@/components/ui/FilmPlayer";
-import { FILM_LENGTH, FILM_TITLE } from "@/lib/film";
+import ShortFilm from "@/components/sections/ShortFilm";
 import RatingFact from "@/components/ui/RatingFact";
 import { linkPhrase, type PhraseLink } from "@/components/ui/linkPhrase";
 
@@ -289,14 +288,7 @@ export default function GeotechnicalInvestigationsPage() {
               Investigations are quoted fixed-fee against the number and depth of boreholes, access and the laboratory programme. Most fall under our Complex Projects tier (basements, multi-storey, retaining walls, sloping or restricted-access blocks), and the fee is confirmed in writing within one business day. What moves the figure is set out in the <Link href="/geotechnical-report-cost-sydney" className="text-forest-green underline underline-offset-4 decoration-forest-green/40 hover:decoration-forest-green font-medium">geotechnical report cost guide</Link>. When the excavation is open we inspect the footings and piers before the pour and put the record in writing. See <Link href="/construction-phase-support" className="text-forest-green underline underline-offset-4 decoration-forest-green/40 hover:decoration-forest-green font-medium">construction phase support</Link>.
             </p>
           </Reveal>
-          <Reveal variant="group" className="lg:col-span-5 lg:justify-self-end w-full max-w-[30rem] mx-auto lg:mx-0">
-            <figure>
-              <FilmPlayer poster="/sfgeo-who-is-sfgeo-film-poster-logging-the-sample-tray.jpg" />
-              <figcaption data-fx="rise" style={d(240)} className="mt-5 text-[11px] uppercase tracking-[0.25em] text-gray-500 font-semibold text-center">
-                {FILM_TITLE}{` · ${FILM_LENGTH}`}
-              </figcaption>
-            </figure>
-          </Reveal>
+          <ShortFilm poster="/sfgeo-who-is-sfgeo-notext-poster-logging-the-sample-tray.jpg" className="lg:col-span-5 lg:justify-self-end w-full lg:max-w-[22.5rem]" />
         </div>
       </section>
 
