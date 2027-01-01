@@ -8,6 +8,7 @@ import SectionNav from "@/components/ui/SectionNav";
 import CloseBand from "@/components/ui/CloseBand";
 import { pageMeta } from "@/lib/seo";
 import QuietFaq from "@/components/sections/QuietFaq";
+import SieveFigure from "@/components/ui/SieveFigure";
 
 // The quote pop-up's copy for this page: its own promise, never another service's turnaround.
 const PAGE_QUOTE = {
@@ -219,6 +220,7 @@ export default function EnvironmentalHubPage() {
                 <span className="draw-link">{sec.link.label}</span>
                 <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
               </Link>
+              {sec.id === "lab" && <SieveFigure />}
             </Reveal>
           </div>
         </section>
