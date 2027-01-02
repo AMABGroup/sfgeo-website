@@ -3,7 +3,9 @@ import { createHmac, timingSafeEqual } from "crypto";
 const COOKIE_NAME = "sfgeo_docket_auth";
 
 function getSecret(): string {
-  return process.env.DOCKET_AUTH_SECRET || process.env.DOCKET_PASSCODE || "sfgeo-default-dev-secret";
+  const secret = process.env.DOCKET_AUTH_SECRET || process.env.DOCKET_PASSCODE;
+  if (!secret) throw new Error("DOCKET_PASSCODE is not set");
+  return secret;
 }
 
 export function getCookieName(): string {
@@ -16,7 +18,7 @@ export function signToken(): string {
 }
 
 export function verifyToken(token: string | undefined): boolean {
-  if (!token) return false;
+  if (!token || !process.env.DOCKET_PASSCODE) return false;
   const expected = signToken();
   if (token.length !== expected.length) return false;
   try {
